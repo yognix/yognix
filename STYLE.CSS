@@ -1,0 +1,364 @@
+
+.review-form-card {
+    max-width: 650px;
+    margin: 50px auto 0;
+    padding: 35px;
+
+    background: linear-gradient(
+        145deg,
+        #111b34,
+        #0b1226
+    );
+
+    border: 1px solid #25314d;
+    border-radius: 20px;
+}
+
+.review-form-card h3 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.review-form-description {
+    color: #aab6d0;
+    margin-bottom: 25px;
+}
+
+.review-form-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #dce6f8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.review-form-card input,
+.review-form-card textarea {
+    width: 100%;
+    padding: 14px;
+
+    background: #080e20;
+    color: #ffffff;
+
+    border: 1px solid #293655;
+    border-radius: 10px;
+
+    font: inherit;
+    outline: none;
+}
+
+.review-form-card input:focus,
+.review-form-card textarea:focus {
+    border-color: #00d9ef;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.rating-stars button {
+    background: transparent;
+    border: none;
+    color: #46516c;
+    font-size: 38px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rating-stars button.active {
+    color: #ffc83d;
+}
+
+.rating-stars button:hover {
+    transform: scale(1.15);
+}
+
+.review-submit-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #087be8,
+        #315cff,
+        #6558f5
+    );
+
+    color: white;
+    border: 1px solid rgba(0, 217, 239, 0.35);
+    border-radius: 11px;
+
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.review-submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 217, 239, 0.2);
+}
+
+#reviewMessage {
+    margin-top: 15px;
+    color: #00d9ef;
+    font-size: 14px;
+}
+
+/* ================================
+   YOGNIX CLIENT REVIEWS
+================================ */
+
+.reviews-section {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(0, 125, 255, 0.08),
+            transparent 60%
+        );
+}
+
+.review-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.review-form-card,
+.reviews-display-card {
+    padding: 32px;
+
+    background: linear-gradient(
+        145deg,
+        #111b34,
+        #0b1226
+    );
+
+    border: 1px solid #25314d;
+    border-radius: 22px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.review-form-card h3,
+.reviews-display-card h3 {
+    font-size: 23px;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.review-form-description {
+    color: #aab6d0;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+
+#reviewForm {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+#reviewForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#reviewForm .form-group > label {
+    color: #dce6f8;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#reviewForm input[type="text"],
+#reviewForm textarea {
+    width: 100%;
+    padding: 15px 16px;
+
+    background: #080e20;
+    color: #ffffff;
+
+    border: 1px solid #293755;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.25s;
+}
+
+#reviewForm input[type="text"] {
+    min-height: 50px;
+}
+
+#reviewForm textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#reviewForm input::placeholder,
+#reviewForm textarea::placeholder {
+    color: #71809e;
+}
+
+#reviewForm input:focus,
+#reviewForm textarea:focus {
+    border-color: #00d9ef;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 217, 239, 0.1);
+}
+
+/* STAR RATING */
+
+.rating-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+}
+
+.rating-stars input {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 38px;
+    line-height: 1;
+    color: #39445d;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label,
+.rating-stars input:checked ~ label {
+    color: #ffc857;
+    text-shadow: 0 0 15px rgba(255, 200, 87, 0.25);
+}
+
+.rating-stars label:hover {
+    transform: scale(1.15);
+}
+
+/* SUBMIT BUTTON */
+
+.review-submit-btn {
+    width: 100%;
+    border: none;
+    margin-top: 5px;
+}
+
+/* REVIEW CARDS */
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.review-empty {
+    text-align: center;
+    padding: 35px 20px;
+
+    background: #080e20;
+    border: 1px dashed #293755;
+    border-radius: 16px;
+}
+
+.review-empty-icon {
+    font-size: 42px;
+    color: #ffc857;
+    margin-bottom: 12px;
+}
+
+.review-empty h4 {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.review-empty p {
+    color: #aab6d0;
+    font-size: 14px;
+}
+
+.review-item {
+    padding: 22px;
+
+    background: #080e20;
+    border: 1px solid #25314d;
+    border-radius: 16px;
+}
+
+.review-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.review-client-name {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.review-date {
+    color: #71809e;
+    font-size: 12px;
+}
+
+.review-item-stars {
+    color: #ffc857;
+    letter-spacing: 3px;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.review-item-message {
+    color: #bdc9df;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .review-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .review-form-card,
+    .reviews-display-card {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .rating-stars label {
+        font-size: 34px;
+    }
+
+    .review-form-card,
+    .reviews-display-card {
+        padding: 20px;
+    }
+
+}
