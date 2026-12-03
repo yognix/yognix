@@ -1,0 +1,191 @@
+
+/* YOGNIX CLIENT REVIEWS */
+
+// Previous client reviews
+const previousRatings = [
+    {
+        name: "Jenny",
+        rating: 5,
+        message: "I’m extremely satisfied with the work! You understood exactly what I needed and delivered beyond my expectations. Your dedication, creativity, and professionalism are truly impressive. One of the best experiences I’ve had. Highly recommended! 5/5 stars."
+    },
+    {
+        name: "Theodore",
+        rating: 5,
+        message: "Absolutely outstanding experience! You didn't just complete the task; you turned my vision into something even better than I imagined. Your attention to detail, creativity, and commitment to quality are on another level. Truly impressive work. I'll definitely choose you again for future projects."
+    },
+    {
+        name: "Yuvraj Singh",
+        rating: 5,
+        message: "Some people simply do their job, but you go beyond expectations. The quality of your work, your understanding, and your dedication truly make you stand out. Everything was delivered perfectly, just the way I wanted. It's rare to find someone this talented and reliable. Keep up the amazing work!"
+    },
+    {
+        name: "Hudson",
+        rating: 4,
+        message: "Really great experience! The work was impressive, and you understood my requirements very well. Your creativity and effort clearly show in the final result. Just a few minor improvements could make it even better. Overall, I'm very happy with your work. Keep it up!"
+    },
+    {
+        name: "Varun Choudhary",
+        rating: 5,
+        message: "Great experience working with you! You understood my requirements and delivered exactly what I was looking for."
+    }
+];
+
+// HTML elements
+const reviewForm = document.getElementById("reviewForm");
+const reviewsList = document.getElementById("reviewsList");
+
+// Load new reviews from this browser
+let savedReviews = [];
+
+try {
+    savedReviews = JSON.parse(
+        localStorage.getItem("yognixReviews")
+    ) || [];
+} catch (error) {
+    savedReviews = [];
+}
+
+// Combine old and new reviews
+function getAllReviews() {
+    return [...previousRatings, ...savedReviews];
+}
+
+// Create star text
+function generateStars(rating) {
+    return "★".repeat(rating) + "☆".repeat(5 - rating);
+}
+
+// Display rating summary
+function renderRatingSummary() {
+    const allReviews = getAllReviews();
+
+    const total = allReviews.length;
+
+    const totalStars = allReviews.reduce(
+        (sum, review) => sum + Number(review.rating),
+        0
+    );
+
+    const average = total > 0
+        ? (totalStars / total).toFixed(1)
+        : "0.0";
+
+    let summary = document.getElementById("ratingSummary");
+
+    if (!summary) {
+        summary = document.createElement("div");
+        summary.id = "ratingSummary";
+        summary.className = "rating-summary";
+
+        reviewsList.parentNode.insertBefore(
+            summary,
+            reviewsList
+        );
+    }
+
+    summary.innerHTML = `
+        <div class="rating-summary-score">
+            ${average} / 5
+        </div>
+
+        <div class="rating-summary-stars">
+            ${generateStars(Math.round(Number(average)))}
+        </div>
+
+        <p>
+            Based on ${total} client ratings
+        </p>
+    `;
+}
+
+// Display reviews
+function renderReviews() {
+    const allReviews = getAllReviews();
+
+    renderRatingSummary();
+
+    reviewsList.innerHTML = "";
+
+    allReviews.forEach(function(review) {
+        const card = document.createElement("article");
+        card.className = "review-item";
+
+        const header = document.createElement("div");
+        header.className = "review-item-header";
+
+        const name = document.createElement("div");
+        name.className = "review-client-name";
+        name.textContent = review.name;
+
+        const stars = document.createElement("div");
+        stars.className = "review-item-stars";
+        stars.textContent = generateStars(
+            Number(review.rating)
+        );
+
+        const message = document.createElement("p");
+        message.className = "review-item-message";
+        message.textContent = review.message;
+
+        header.appendChild(name);
+
+        card.appendChild(header);
+        card.appendChild(stars);
+        card.appendChild(message);
+
+        reviewsList.appendChild(card);
+    });
+}
+
+// Submit new review
+if (reviewForm) {
+    reviewForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document
+            .getElementById("reviewName")
+            .value.trim();
+
+        const message = document
+            .getElementById("reviewMessage")
+            .value.trim();
+
+        const selectedRating = document.querySelector(
+            'input[name="rating"]:checked'
+        );
+
+        if (!name || !message || !selectedRating) {
+            alert("Please complete all review fields.");
+            return;
+        }
+
+        const newReview = {
+            name: name,
+            rating: Number(selectedRating.value),
+            message: message
+        };
+
+        savedReviews.unshift(newReview);
+
+        try {
+            localStorage.setItem(
+                "yognixReviews",
+                JSON.stringify(savedReviews)
+            );
+        } catch (error) {
+            savedReviews.shift();
+
+            alert("Could not save your review.");
+            return;
+        }
+
+        reviewForm.reset();
+
+        renderReviews();
+
+        alert("Thank you for your review!");
+    });
+}
+
+// Load reviews on page start
+renderReviews();
