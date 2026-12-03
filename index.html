@@ -1,0 +1,1116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="STYLE.CSS">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yognix | Web Design & Development</title>
+
+    <meta name="description" content="Yognix creates premium websites, web applications and digital solutions.">
+
+    <meta name="theme-color" content="#05091b">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #05091b;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 9, 27, 0.96);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #172441;
+        }
+
+        .navbar {
+            min-height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        /* INLINE YOGNIX LOGO */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            width: 310px;
+            flex-shrink: 0;
+        }
+
+        .brand svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #d3dcef;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d9ef;
+        }
+
+        /* BUTTONS */
+
+        .btn,
+        .order-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px 25px;
+            min-height: 48px;
+            border-radius: 11px;
+            border: 1px solid rgba(0, 217, 239, 0.35);
+
+            background: linear-gradient(
+                135deg,
+                #087be8,
+                #315cff,
+                #6558f5
+            );
+
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+
+            cursor: pointer;
+            transition: 0.3s;
+
+            box-shadow: 0 8px 25px rgba(22, 139, 255, 0.15);
+        }
+
+        .btn:hover,
+        .order-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+            box-shadow: 0 12px 30px rgba(0, 217, 239, 0.25);
+        }
+
+        .btn-secondary {
+            background: #10172c;
+            border-color: #293655;
+            box-shadow: none;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 680px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    ellipse at 50% 10%,
+                    rgba(0, 125, 255, 0.18),
+                    transparent 50%
+                ),
+                radial-gradient(
+                    ellipse at 80% 80%,
+                    rgba(99, 88, 245, 0.10),
+                    transparent 40%
+                );
+
+            padding: 90px 0;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 8px 18px;
+            margin-bottom: 25px;
+
+            border: 1px solid rgba(0, 217, 239, 0.3);
+            border-radius: 50px;
+
+            background: rgba(0, 217, 239, 0.06);
+            color: #8cefff;
+
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #00d9ef,
+                #3d8dff,
+                #9384ff
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 35px;
+            color: #aab6d0;
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 95px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #00d9ef;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2,
+        .contact-box h2 {
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p,
+        .contact-box p {
+            color: #aab6d0;
+        }
+
+        /* SERVICES */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+
+            padding: 30px;
+
+            background: linear-gradient(
+                145deg,
+                #111b34,
+                #0b1226
+            );
+
+            border: 1px solid #25314d;
+            border-radius: 20px;
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 217, 239, 0.5);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 22px;
+
+            border-radius: 14px;
+            border: 1px solid rgba(0, 217, 239, 0.2);
+
+            background: rgba(0, 217, 239, 0.08);
+            color: #00d9ef;
+
+            font-size: 22px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #aab6d0;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .price {
+            color: #70eaff;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 8px 0 18px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .card li {
+            color: #cbd5e8;
+            font-size: 14px;
+            margin: 9px 0;
+        }
+
+        .card li::before {
+            content: "✓";
+            color: #00d9ef;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .order-btn {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        /* ABOUT */
+
+        .about-box {
+            padding: 50px;
+            text-align: center;
+
+            background: #10172c;
+            border: 1px solid #25314d;
+            border-radius: 22px;
+        }
+
+        .about-box p {
+            max-width: 780px;
+            margin: auto;
+            color: #aab6d0;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            padding: 65px 30px;
+            text-align: center;
+
+            border: 1px solid rgba(0, 217, 239, 0.3);
+            border-radius: 26px;
+
+            background:
+                radial-gradient(
+                    ellipse at 50% 0%,
+                    rgba(0, 125, 255, 0.2),
+                    transparent 60%
+                ),
+                linear-gradient(
+                    145deg,
+                    #101a34,
+                    #0b1125
+                );
+        }
+
+        .contact-box p {
+            max-width: 620px;
+            margin: 0 auto 30px;
+        }
+
+        .contact-email {
+            color: #8cefff;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 0;
+            border-top: 1px solid #172441;
+            color: #8492b0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .navbar {
+                flex-direction: column;
+                padding: 18px 0;
+            }
+
+            .brand {
+                width: min(310px, 85%);
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: calc(100% - 30px);
+            }
+
+            .hero {
+                min-height: 560px;
+                padding: 70px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .about-box {
+                padding: 30px 22px;
+            }
+
+            .contact-box {
+                padding: 45px 20px;
+            }
+
+            nav {
+                gap: 14px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="brand" aria-label="Yognix Home">
+
+                <!-- YOGNIX LOGO CREATED INSIDE HTML -->
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 720 190"
+                    role="img"
+                    aria-label="Yognix Web Design and Development">
+
+                    <defs>
+                        <linearGradient id="yGradient"
+                            x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00e8f4"/>
+                            <stop offset="50%" stop-color="#00bce9"/>
+                            <stop offset="100%" stop-color="#0878ff"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path
+                        d="M20 25 L95 25 L145 105 L195 25 L270 25
+                           L165 165 L90 165 L110 135 Z"
+                        fill="url(#yGradient)"/>
+
+                    <path
+                        d="M95 25 L145 105 L110 135 L75 75 Z"
+                        fill="#0878ff"
+                        opacity="0.75"/>
+
+                    <text
+                        x="285"
+                        y="105"
+                        font-family="Arial, Helvetica, sans-serif"
+                        font-size="105"
+                        font-weight="800"
+                        letter-spacing="-5"
+                        fill="#ffffff">Yogni</text>
+
+                    <text
+                        x="615"
+                        y="105"
+                        font-family="Arial, Helvetica, sans-serif"
+                        font-size="105"
+                        font-weight="800"
+                        letter-spacing="-5"
+                        fill="#00d9ef">x</text>
+
+                    <path
+                        d="M285 130 H365"
+                        stroke="#00d9ef"
+                        stroke-width="4"/>
+
+                    <path
+                        d="M640 130 H700"
+                        stroke="#00d9ef"
+                        stroke-width="4"/>
+
+                    <text
+                        x="380"
+                        y="145"
+                        font-family="Arial, Helvetica, sans-serif"
+                        font-size="27"
+                        font-weight="600"
+                        fill="#ffffff">Web Design &amp; Development</text>
+
+                </svg>
+
+            </a>
+
+          <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="#founder">Founder</a>
+          </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+
+        <section id="home" class="hero">
+            <div class="container hero-content">
+
+                <div class="hero-label">
+                    Web Design &amp; Development
+                </div>
+
+                <h1>
+                    Build Your Digital<br>
+                    <span class="gradient-text">
+                        Future With Yognix
+                    </span>
+                </h1>
+
+                <p>
+                    We create modern websites, powerful digital
+                    experiences and smart solutions to help
+                    your business grow online.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#services" class="btn">
+                        Explore Our Services
+                    </a>
+
+                    <a href="#contact" class="btn btn-secondary">
+                        Contact Yognix
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+
+        <section id="services" class="section">
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-label">
+                        What We Do
+                    </div>
+
+                    <h2>Services &amp; Pricing</h2>
+
+                    <p>
+                        Choose a service that fits your project.
+                        Prices are starting prices; final cost
+                        depends on features and requirements.
+                    </p>
+
+                </div>
+
+                <div class="cards">
+
+                    <!-- SERVICE 1 -->
+
+                    <article class="card">
+
+                        <div class="service-icon">✦</div>
+
+                        <h3>1 Page Website</h3>
+
+                        <p>
+                            A clean, responsive one-page website
+                            for a personal profile, small business
+                            or promotion.
+                        </p>
+
+                        <div class="price">From $110</div>
+
+                        <ul>
+                            <li>One-page layout</li>
+                            <li>Mobile-friendly design</li>
+                            <li>Contact section</li>
+                        </ul>
+
+                        <a
+                            class="order-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yognix%40yahoo.com&amp;su=Order%20-%201%20Page%20Website">
+                            Order This Service
+                        </a>
+
+                    </article>
+
+                    <!-- SERVICE 2 -->
+
+                    <article class="card">
+
+                        <div class="service-icon">↗</div>
+
+                        <h3>Landing Page</h3>
+
+                        <p>
+                            A focused page designed to present
+                            your product, service or campaign clearly.
+                        </p>
+
+                        <div class="price">From $110</div>
+
+                        <ul>
+                            <li>Modern hero section</li>
+                            <li>Call-to-action buttons</li>
+                            <li>Responsive layout</li>
+                        </ul>
+
+                        <a
+                            class="order-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yognix%40yahoo.com&amp;su=Order%20-%20Landing%20Page">
+                            Order This Service
+                        </a>
+
+                    </article>
+
+                    <!-- SERVICE 3 -->
+
+                    <article class="card">
+
+                        <div class="service-icon">◇</div>
+
+                        <h3>Website Design</h3>
+
+                        <p>
+                            Professional and attractive website
+                            design tailored to your brand.
+                        </p>
+
+                        <div class="price">From $150</div>
+
+                        <ul>
+                            <li>Modern UI design</li>
+                            <li>Brand-focused layout</li>
+                            <li>Responsive design</li>
+                        </ul>
+
+                        <a
+                            class="order-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yognix%40yahoo.com&amp;su=Order%20-%20Website%20Design">
+                            Order This Service
+                        </a>
+
+                    </article>
+
+                    <!-- SERVICE 4 -->
+
+                    <article class="card">
+
+                        <div class="service-icon">⌘</div>
+
+                        <h3>Website Development</h3>
+
+                        <p>
+                            Custom website development with
+                            modern technologies and clean code.
+                        </p>
+
+                        <div class="price">From $150</div>
+
+                        <ul>
+                            <li>Custom functionality</li>
+                            <li>Responsive development</li>
+                            <li>Clean code structure</li>
+                        </ul>
+
+                        <a
+                            class="order-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yognix%40yahoo.com&amp;su=Order%20-%20Website%20Development">
+                            Order This Service
+                        </a>
+
+                    </article>
+
+                    <!-- SERVICE 5 -->
+
+                    <article class="card">
+
+                        <div class="service-icon">⚙</div>
+
+                        <h3>Website Maintenance</h3>
+
+                        <p>
+                            Website updates, bug fixes and
+                            ongoing technical support.
+                        </p>
+
+                        <div class="price">From $100</div>
+
+                        <ul>
+                            <li>Small issue diagnosis</li>
+                            <li>HTML/CSS/JS fixes</li>
+                            <li>Price based on issue</li>
+                        </ul>
+
+                        <a
+                            class="order-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yognix%40yahoo.com&amp;su=Order%20-%20Website%20Maintenance">
+                            Order This Service
+                        </a>
+
+                    </article>
+
+                    <!-- SERVICE 6 -->
+
+                    <article class="card">
+
+                        <div class="service-icon">✧</div>
+
+                        <h3>Custom Website</h3>
+
+                        <p>
+                            A custom digital solution built
+                            around your unique project needs.
+                        </p>
+
+                        <div class="price">Get a Quote</div>
+
+                        <ul>
+                            <li>Custom project features</li>
+                            <li>Personalized design</li>
+                            <li>Project-based pricing</li>
+                        </ul>
+
+                        <a
+                            class="order-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yognix%40yahoo.com&amp;su=Order%20-%20Custom%20Website">
+                            Order This Service
+                        </a>
+
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+
+        <section id="about" class="section">
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-label">
+                        Who We Are
+                    </div>
+
+                    <h2>About Yognix</h2>
+
+                </div>
+
+                <div class="about-box">
+
+                    <p>
+                        Yognix is a web design and development
+                        brand focused on creating professional
+                        websites and digital solutions for
+                        businesses, startups and individuals.
+
+                        Our goal is to make the online experience
+                        modern, clear and effective.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+<!-- CLIENT REVIEWS SECTION -->
+
+<section id="reviews" class="section reviews-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                CLIENT FEEDBACK
+            </div>
+
+            <h2>Client Reviews & Ratings</h2>
+
+            <p>
+                Your feedback helps us improve our services.
+                Share your experience with Yognix.
+            </p>
+
+        </div>
+
+        <div class="review-layout">
+
+            <!-- REVIEW FORM -->
+
+            <div class="review-form-card">
+
+                <h3>Share Your Experience</h3>
+
+                <p class="review-form-description">
+                    Tell us what you think about our services.
+                </p>
+
+                <form id="reviewForm">
+
+                    <div class="form-group">
+
+                        <label for="reviewName">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="reviewName"
+                            name="reviewName"
+                            placeholder="Enter your name"
+                            required
+                            maxlength="60">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Your Rating
+                        </label>
+
+                        <div class="rating-stars">
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star5"
+                                value="5"
+                                required>
+
+                            <label for="star5" title="5 stars">★</label>
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star4"
+                                value="4">
+
+                            <label for="star4" title="4 stars">★</label>
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star3"
+                                value="3">
+
+                            <label for="star3" title="3 stars">★</label>
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star2"
+                                value="2">
+
+                            <label for="star2" title="2 stars">★</label>
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star1"
+                                value="1">
+
+                            <label for="star1" title="1 star">★</label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="reviewMessage">
+                            Your Review
+                        </label>
+
+                        <textarea
+                            id="reviewMessage"
+                            name="reviewMessage"
+                            placeholder="Write your experience..."
+                            rows="5"
+                            required
+                            maxlength="1000"></textarea>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn review-submit-btn">
+
+                        Submit Review
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- REVIEWS DISPLAY -->
+
+            <div class="reviews-display-card">
+
+                <h3>What Our Clients Say</h3>
+
+                <p class="review-form-description">
+                    Feedback from our clients.
+                </p>
+
+                <div id="reviewsList" class="reviews-list">
+
+                    <div class="review-empty">
+
+                        <div class="review-empty-icon">★</div>
+
+                        <h4>Be Our First Reviewer</h4>
+
+                        <p>
+                            Your review will help other clients
+                            discover Yognix.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- CONTACT -->
+
+        <section id="contact" class="section">
+            <div class="container">
+
+                <div class="contact-box">
+
+                    <div class="section-label">
+                        Get In Touch
+                    </div>
+
+                    <h2>Let's Work Together</h2>
+
+                    <p>
+                        Have a project in mind? Contact Yognix
+                        to discuss your website requirements
+                        and bring your ideas to life.
+                    </p>
+
+                    <a
+                        class="btn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yognix%40yahoo.com&amp;su=Yognix%20Website%20Inquiry">
+                        Contact Us
+                    </a>
+
+                    <div class="contact-email">
+                        yognix@yahoo.com
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+<section id="founder" class="founder-section">
+    <div class="founder-container">
+
+        <div class="founder-image">
+            <img
+                src="data:image/jpeg;base64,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"
+                alt="Sushil Yogi - Founder of Yognix">
+        </div>
+
+        <div class="founder-content">
+            <span class="section-tag">THE PERSON BEHIND YOGNIX</span>
+            <h2>Meet Our Founder</h2>
+            <h3>Sushil Yogi</h3>
+
+            <p class="founder-role">
+                Founder &amp; Web Developer at Yognix
+            </p>
+
+            <p>
+                Sushil Yogi is the founder of Yognix, a web design and
+                development brand focused on creating modern, professional,
+                and user-friendly digital experiences.
+            </p>
+
+            <p>
+                With an educational background in Computer Applications
+                and Computer Science, along with Web Development training,
+                Sushil combines technical knowledge with creative thinking
+                to build meaningful digital solutions.
+            </p>
+
+            <h4>Education &amp; Qualifications</h4>
+
+            <ul class="founder-education">
+                <li><strong>BCA</strong><span>Pune</span></li>
+                <li><strong>B.Tech in Computer Science</strong><span>Chennai</span></li>
+                <li><strong>Web Development</strong><span>Udaipur</span></li>
+            </ul>
+
+            <p class="founder-vision">
+                “Turning ideas into impactful digital experiences.”
+            </p>
+        </div>
+
+    </div>
+</section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+            <p>
+                © 2022 Yognix. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+
+<script src="JAVASCRIPT"></script>
+
+</body>
+</html>
